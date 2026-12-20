@@ -3,9 +3,25 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "pr-masker.vercel.app" }],
-      "destination": "https://masker.lifetime-money.com/:path*",
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "pr-masker.vercel.app"
+        }
+      ],
+      "destination": "https://masker.lifetime-money.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "pr-masker.vercel.app"
+        }
+      ],
+      "destination": "https://masker.lifetime-money.com/:path+",
       "permanent": true
     }
   ]
