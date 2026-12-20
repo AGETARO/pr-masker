@@ -2030,3 +2030,36 @@ body {
   font-weight: 700;
   color: #0f766e;
 }
+
+/* ===== スマホで画面が横にはみ出さないようにする ===== */
+/* 装飾（ぼかしの円など）が画面の外にはみ出しても、横スクロールにならないようにする。
+   clip はスクロール領域を作らないので、ヘッダーの追従（sticky）はそのまま動く。 */
+html,
+body {
+  overflow-x: clip;
+}
+@media (max-width: 640px) {
+  .app-header {
+    padding: 10px 12px;
+  }
+  .header-container {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .header-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  /* 「クラウド保存ゼロ（完全ローカル安心設計）」は長いので、スマホでは鍵のアイコンだけにする */
+  .privacy-pill span {
+    display: none;
+  }
+  .privacy-pill {
+    padding: 6px 8px;
+  }
+  /* 安心ポイントのカードは、スマホでは1列に */
+  .safety-points-grid {
+    grid-template-columns: 1fr;
+  }
+}
