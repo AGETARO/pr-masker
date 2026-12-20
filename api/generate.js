@@ -1,6 +1,7 @@
 /**
  * Serverless API Handler: /api/generate
- * Securely calls Google Gemini Multimodal Vision API using server-side GEMINI_API_KEY.
+ * Calls Google Gemini (text only) using server-side GEMINI_API_KEY.
+ * Privacy: photos are never sent here. Only the selected tone and keyword are received.
  * Compatible with Vercel Serverless Functions and Netlify Functions.
  */
 
@@ -31,14 +32,7 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    const { image, tone = 'friendly', keyword = '', mimeType = 'image/jpeg' } = body;
-
-    if (!image) {
-      return res.status(400).json({ error: 'Missing image data.' });
-    }
-
-    // Extract base64 payload if data URL is passed
-    const base64Data = image.includes(',') ? image.split(',')[1] : image;
+    const { tone = 'friendly', keyword = '' } = body;
 
     const tonePrompts = {
       friendly: '親しみやすく活気があり、笑顔やポジティブなエネルギーが伝わるカジュアルなSNS（X/Instagram）向け',
@@ -51,12 +45,12 @@ export default async function handler(req, res) {
     const cleanKeyword = (keyword || '').trim();
 
     const systemPrompt = `あなたはプロの広報・SNSマーケターです。
-添付された画像の内容（人物の表情、人数、場所の雰囲気、行われている活動）を分析し、広報用の投稿文を日本語で作成してください。
+写真に添える広報用の投稿文を日本語で作成してください（写真そのものは受け取りません。キーワードとトーンから、集合写真に合う内容にしてください）。
 
 【厳格な要件】
 1. 文字数は「100文字程度（85文字〜110文字以内）」に厳密に収めてください。
 2. トーン＆マナー：${targetTone}
-3. キーワード：${cleanKeyword ? `「${cleanKeyword}」というキーワードを自然に含めてください。` : '画像から読み取れるテーマに合致させてください。'}
+3. キーワード：${cleanKeyword ? `「${cleanKeyword}」というキーワードを自然に含めてください。` : 'チームやイベントの様子を伝える汎用的な内容にしてください。'}
 4. 最後に文脈に合うハッシュタグを2〜3個付与してください（ハッシュタグを含めて115文字以内に収めてください）。
 5. 挨拶や前置き、文字数の注記は一切含めず、投稿文のみを出力してください。`;
 
@@ -70,13 +64,7 @@ export default async function handler(req, res) {
         contents: [
           {
             parts: [
-              { text: systemPrompt },
-              {
-                inlineData: {
-                  mimeType: mimeType || 'image/jpeg',
-                  data: base64Data
-                }
-              }
+              { text: systemPrompt }
             ]
           }
         ],

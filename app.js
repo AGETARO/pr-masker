@@ -804,19 +804,18 @@ elements.prTextarea.addEventListener('input', (e) => {
 async function generatePRText() {
   const kw = elements.customKeyword.value.trim();
   elements.prLoadingOverlay.classList.remove('hidden');
-  elements.generatingStatusText.textContent = 'AIが画像と情景を解析して100字文面を作成中...';
+  elements.generatingStatusText.textContent = '100字の広報文を作成中...';
 
   // 1. Try calling server-side /api/generate endpoint (uses server-side GEMINI_API_KEY)
+  //    プライバシーのため写真は送らない。送るのは選んだトーンとキーワードの文字だけ。
   if (state.currentImageSource) {
     try {
       const response = await fetch('/api/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          image: state.currentImageSource,
           tone: state.selectedTone,
-          keyword: kw,
-          mimeType: state.imageMimeType || 'image/jpeg'
+          keyword: kw
         })
       });
 
@@ -826,7 +825,7 @@ async function generatePRText() {
           elements.prTextarea.value = data.text;
           updateCharCounter(data.text);
           elements.prLoadingOverlay.classList.add('hidden');
-          showToast('AI画像解析により100字広報文を自動生成しました！', 'success');
+          showToast('AIで100字広報文を自動生成しました！', 'success');
           return;
         }
       } else {
