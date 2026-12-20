@@ -1070,7 +1070,7 @@ if (elements.btnCloseShare2) {
 if (elements.btnShareXApp) {
   elements.btnShareXApp.addEventListener('click', () => {
     const text = '写真の顔モザイクと100字広報文を一瞬で自動生成できるWebツール「かおモザ・PR MAKER」使ってみた！完全無料でブラウザ完結だから機密写真も安心。広報・SNS担当者におすすめ👇';
-    const url = window.location.origin || 'https://pr-masker.vercel.app';
+    const url = window.location.origin || 'https://masker.lifetime-money.com';
     const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}&hashtags=広報,SNS運用,PRMasker,顔モザイク`;
     window.open(xUrl, '_blank', 'noopener,noreferrer');
   });
@@ -1079,7 +1079,7 @@ if (elements.btnShareXApp) {
 // Share to LINE
 if (elements.btnShareLineApp) {
   elements.btnShareLineApp.addEventListener('click', () => {
-    const url = window.location.origin || 'https://pr-masker.vercel.app';
+    const url = window.location.origin || 'https://masker.lifetime-money.com';
     const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}`;
     window.open(lineUrl, '_blank', 'noopener,noreferrer');
   });
@@ -1088,7 +1088,7 @@ if (elements.btnShareLineApp) {
 // Copy Site Link
 if (elements.btnCopyAppUrl) {
   elements.btnCopyAppUrl.addEventListener('click', async () => {
-    const url = window.location.origin || 'https://pr-masker.vercel.app';
+    const url = window.location.origin || 'https://masker.lifetime-money.com';
     try {
       await navigator.clipboard.writeText(url);
       showToast('サイトURLをコピーしました！広報仲間にぜひシェアしてください 🎉', 'success');

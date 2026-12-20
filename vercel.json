@@ -1,4 +1,12 @@
 {
   "version": 2,
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "pr-masker.vercel.app" }],
+      "destination": "https://masker.lifetime-money.com/:path*",
+      "permanent": true
+    }
+  ]
 }
